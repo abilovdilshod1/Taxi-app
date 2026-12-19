@@ -2,278 +2,232 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Angren Toshkent Taxi</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Angren–Toshkent</title>
+<meta name="claude:search" content="Angren, Ohangaron, Olmaliq va Toshkent o‘rtasida shaharlararo taksi buyurtma qilish uchun telefon mini ilovasi. O‘zbek, rus va ingliz tillarida. Yo‘nalish, tuman yoki metro bekati, sana, vaqt va to‘lov summasini kiritib buyurtma beriladi. Pochta (xat va posilka) yuborish rejimi va lokatsiya yuborish ham bor. Yandex Go uslubidagi sariq interfeys.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070B1F;--card:#ffffff12;--bd:#ffffff1f;--tx:#fff;--mute:#ffffff99;--y:#FFD21F;--b:#3D7BFF;--g:#2EE59D;--r:#FF5C6C}
+:root{--bg:#f6f4ea;--card:#fffefa;--tx:#27251c;--mu:#7a7664;--ac:#f5c93b;--ac-tx:#27251c;--ln:#e9e5d3;--ok:#2f8f5b;--sky:#f1ecd3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--card:#201f17;--tx:#efeadb;--mu:#9a9580;--ln:#302e22;--sky:#2a2819;--ac:#f2c744;--ac-tx:#1b1910}}
+:root[data-theme="dark"]{--bg:#16150f;--card:#201f17;--tx:#efeadb;--mu:#9a9580;--ln:#302e22;--sky:#2a2819;--ac:#f2c744;--ac-tx:#1b1910}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.4 Onest,system-ui,sans-serif;padding-bottom:130px;overflow-x:hidden;min-height:100vh}
-.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 9s ease-in-out infinite alternate}
-.o1{width:280px;height:280px;background:#2A5BFF;top:-80px;left:-80px}
-.o2{width:240px;height:240px;background:#FFB800;top:260px;right:-120px;opacity:.28;animation-delay:-4s}
-@keyframes float{to{transform:translate(40px,60px) scale(1.15)}}
-.wrap{position:relative;z-index:1;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 0}
-button{font-family:inherit;color:inherit;position:relative;overflow:hidden;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.7,.5,1),background .25s,border-color .25s,box-shadow .25s}
-button:active{transform:scale(.9)}
-.rip{position:absolute;border-radius:50%;background:#fff5;transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
-@keyframes rip{to{transform:scale(4);opacity:0}}
-.brand{font:800 16px Unbounded;text-align:center}
-.card{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:26px;padding:18px;margin-top:14px;animation:in .55s cubic-bezier(.2,1,.3,1) both}
-@keyframes in{from{opacity:0;transform:translateY(22px)}}
-.card.bad{animation:shake .45s;border-color:var(--r);box-shadow:0 0 0 3px #FF5C6C44}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.hide{display:none!important}
-.fixedp{font:800 26px Unbounded;color:var(--y)}
-.fixedp small{display:block;font:500 13px Onest;color:var(--mute);margin-top:4px}
-#psuf.pop{display:inline-block;animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
-h3{margin:0 0 14px;font:600 13px Onest;color:var(--mute)}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:16px;background:#ffffff10;border:1px solid var(--bd);border-radius:20px;padding:5px}
-.seg i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:15px;background:var(--y);box-shadow:0 8px 22px #FFD21F66;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.seg.m i{transform:translateX(100%)}
-.seg button{background:transparent;padding:13px;border-radius:15px;font:700 15px Unbounded;z-index:1;color:#fff}
-.seg button.on{color:#111}
-.route{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.city{font:800 28px/1 Unbounded;letter-spacing:-.5px}
-.city span{display:block;font:500 12px Onest;color:var(--mute);margin-bottom:8px}
-.city.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
-@keyframes pop{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
-.swap{width:56px;height:56px;border-radius:50%;background:var(--y);color:#111;font-size:24px;flex:none;box-shadow:0 0 28px #FFD21F77}
-.swap.spin{transform:rotate(360deg) scale(1.1);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tile{background:#ffffff0d;border:1.5px solid var(--bd);border-radius:18px;padding:14px 0 10px;font:800 20px Unbounded;display:grid;gap:4px;justify-items:center}
-.tile small{font:500 11px Onest;color:var(--mute)}
-.tile .e{font-size:22px;transition:transform .4s cubic-bezier(.3,2,.5,1)}
-.tile.on{background:linear-gradient(160deg,#4C86FF,#2B5FE0);border-color:#9DBBFF;box-shadow:0 10px 26px #2B5FE077;transform:translateY(-4px) scale(1.05)}
-.tile.on .e{transform:scale(1.5) rotate(-8deg)}
-.tile.on small{color:#fff}
-.field{display:flex;align-items:center;gap:8px;background:#ffffff0d;border:1.5px solid var(--bd);border-radius:16px;padding:0 16px;transition:border-color .25s,box-shadow .25s}
-.field+.field{margin-top:10px}
-.field:focus-within{border-color:var(--y);box-shadow:0 0 0 4px #FFD21F22}
-.field input,.field textarea{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:700 18px Onest;padding:15px 0;resize:none}
-.field.big input{font:800 21px Unbounded}
-.field span{color:var(--mute);font-weight:600}
-::placeholder{color:#ffffff55;font-weight:500}
-.loc{width:100%;margin-top:10px;border-radius:18px;padding:16px 12px;background:#ffffff0d;border:1.5px dashed #ffffff55;font:700 15px Onest;display:flex;align-items:center;justify-content:center;gap:12px}
-.pin{position:relative;width:28px;height:28px;display:grid;place-items:center;font-size:18px}
-.pin::before,.pin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--b);animation:radar 1.8s ease-out infinite}
-.pin::after{animation-delay:.9s}
-@keyframes radar{from{transform:scale(.5);opacity:1}to{transform:scale(2.2);opacity:0}}
-.loc.busy{border-color:var(--y)}
-.loc.ok{background:#2EE59D22;border:1.5px solid var(--g);color:var(--g);animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
-.loc.ok .pin::before,.loc.ok .pin::after{display:none}
-.hint{margin:10px 2px 0;font-size:13px;color:var(--mute)}
-.err{color:var(--r);font-size:14px;margin:12px 4px 0;font-weight:600}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(transparent,var(--bg) 40%)}
-.go{width:100%;border-radius:22px;background:linear-gradient(100deg,#FFD21F,#FFB000);color:#111;padding:19px;font:800 17px Unbounded;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 12px 32px #FFB00088}
-.go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
-@keyframes shine{60%,100%{left:120%}}
-.go .sum{font:600 13px Onest;opacity:.75}
-.go:disabled{opacity:.8}
-.spin2{width:18px;height:18px;border:3px solid #1114;border-top-color:#111;border-radius:50%;animation:sp .7s linear infinite;display:none}
-.go.load .spin2{display:block}
-@keyframes sp{to{transform:rotate(360deg)}}
-.lang{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#1d3d9c,#070B1F 70%);display:flex;flex-direction:column;justify-content:center;padding:24px;gap:14px;transition:opacity .4s,transform .4s}
-.lang.out{opacity:0;transform:scale(1.06);pointer-events:none}
-.lang h1{font:800 22px/1.3 Unbounded;text-align:center;margin:0 0 10px}
-.lang h1 small{display:block;font:500 14px Onest;color:var(--mute);margin-top:8px}
-.lb{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:16px 22px;font:800 20px Unbounded;text-align:left;animation:in .6s cubic-bezier(.2,1,.3,1) both}
-.lb:nth-of-type(2){animation-delay:.1s}.lb:nth-of-type(3){animation-delay:.2s}
-.lb:active{background:#ffffff28}
-.flag{display:inline-block;font-size:54px;line-height:1;transform-origin:12% 95%;animation:wave 1.8s ease-in-out infinite;filter:drop-shadow(0 6px 14px #0008)}
-.lb:nth-of-type(3) .flag{animation-delay:-.6s}.lb:nth-of-type(4) .flag{animation-delay:-1.2s}
-@keyframes wave{0%,100%{transform:rotate(-7deg) skewY(-4deg)}50%{transform:rotate(7deg) skewY(4deg) scale(1.08)}}
-.done{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#1d3d9c,#070B1F 70%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:30}
-.done.show{display:flex}
-.done svg{width:130px;height:130px;filter:drop-shadow(0 0 30px #FFD21F88)}
-.done circle{fill:var(--y);transform-origin:center;animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
-.done path{fill:none;stroke:#111;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .35s forwards}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;min-height:100%;background:var(--bg);color:var(--tx);font-family:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;max-width:480px;padding-bottom:110px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.3,1.7,.5,1)}
+button:not(.swap):active{transform:scale(.95)}
+button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes bump{40%{transform:scale(1.14)}}
 @keyframes draw{to{stroke-dashoffset:0}}
-.done h2{font:800 25px Unbounded;margin:26px 0 8px}
-.done p{color:var(--mute);margin:0 0 28px;max-width:300px}
-.done button{background:#ffffff1f;border-radius:16px;padding:15px 34px;font:700 16px Onest}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes rot{to{transform:rotate(1turn)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes shine{60%,100%{left:120%}}
+@keyframes sw{from{opacity:0;transform:translateY(-12px)}}
+@keyframes up{from{transform:translateY(100%)}}
+.bump{animation:bump .4s cubic-bezier(.3,1.6,.5,1)}
+.hero{position:relative;background:var(--ac);color:var(--ac-tx);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding:calc(26px + env(safe-area-inset-top,0px)) 20px 64px;border-radius:0 0 34px 34px}
+.hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.5px}
+.hero small{display:block;margin-top:4px;opacity:.7;font-size:13px}
+.lg{position:absolute;right:16px;top:calc(18px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.1);border-radius:14px;padding:8px 13px;font-weight:800;font-size:13px}
+.card{background:var(--card);border-radius:24px;margin:10px 12px;padding:14px;box-shadow:0 1px 2px rgba(70,55,10,.06),0 10px 28px rgba(70,55,10,.06);animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+.card+.card{animation-delay:.12s}
+.hero+.card{margin-top:-46px;position:relative}
+.route{position:relative;padding:4px 0}
+.pt{display:flex;align-items:center;gap:12px;padding:12px 6px;width:100%;text-align:left}
+.pt+.pt{border-top:1px solid var(--ln)}
+.pt b{display:block;font-size:16px;transform-origin:left}
+.pt span{font-size:13px;color:var(--mu)}
+.dot{position:relative;width:12px;height:12px;border-radius:50%;border:3px solid var(--tx);flex:none}
+.dot.b{background:var(--ac)}
+.dot:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ac);animation:ping 2s ease-out infinite}
+.swap{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:var(--ac);color:var(--ac-tx);font-size:18px;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.swap.r{transform:translateY(-50%) rotate(180deg)}
+.route.swp .pt{animation:sw .5s cubic-bezier(.2,.9,.3,1.2) both}
+.route.swp .pt+.pt{animation-delay:.07s}
+.row{display:flex;gap:10px;margin-top:10px}
+.chip{flex:1;position:relative;overflow:hidden;display:block;background:var(--sky);border-radius:16px;padding:10px 12px;text-align:left;transition:box-shadow .2s,transform .2s,background .2s}
+.chip span{font-size:12px;color:var(--mu);display:block}
+.chip b{display:block;font-size:15px;transform-origin:left}
+.chip:focus-within{background:var(--card);box-shadow:0 0 0 2px var(--ac),0 6px 16px rgba(70,55,10,.12);transform:translateY(-2px)}
+.chip:active{transform:scale(.97)}
+.chip input{width:100%;border:0;background:none;color:var(--tx);font:inherit;font-weight:700;font-size:16px;padding:2px 0;color-scheme:light dark}
+.chip input::placeholder{color:var(--mu);font-weight:400}
+.chip input:focus{outline:0}
+#pr{font-size:22px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.cta{width:100%;background:var(--ac);color:var(--ac-tx);border-radius:18px;padding:17px 22px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;box-shadow:0 8px 20px rgba(245,201,59,.38)}
+.cta:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+.cta:active{transform:scale(.97)}
+.cta.busy{justify-content:center}.cta.busy:after{display:none}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.18);border-top-color:var(--ac-tx);animation:rot .7s linear infinite}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.show{display:flex;animation:fade .25s}
+.pan{background:var(--card);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));max-height:80%;overflow:auto;animation:up .45s cubic-bezier(.2,.9,.3,1.12)}
+.pan h3{margin:0 0 8px;font-size:19px}
+.opt{display:block;width:100%;text-align:left;padding:14px 6px;border-top:1px solid var(--ln);font-size:16px;animation:in .4s cubic-bezier(.2,.8,.2,1) both}
+.tick{width:22px;height:22px;float:right;fill:none;stroke:var(--tx);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .1s forwards}
+.gh{font-size:12px;font-weight:700;color:var(--mu);padding:16px 6px 4px}
+.srch{position:sticky;top:-18px;z-index:2;background:var(--card);padding:6px 0}
+.srch input{width:100%;border:0;background:var(--sky);color:var(--tx);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px}
+.srch input:focus{outline:2px solid var(--ac)}
+.step{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+.step div{display:flex;align-items:center;gap:18px}
+.step button{width:42px;height:42px;border-radius:50%;background:var(--sky);font-size:22px;font-weight:700}
+.step button:active{background:var(--ac)}
+#sv{display:inline-block;min-width:22px;text-align:center}
+.sum{display:flex;justify-content:space-between;gap:14px;padding:8px 0;color:var(--mu);font-size:15px}.sum b{color:var(--tx);text-align:right}
+.done{text-align:center;padding:10px 0}
+.okc{width:84px;height:84px;display:block;margin:0 auto 10px}
+.okc circle{fill:var(--ac);transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.okc path{fill:none;stroke:var(--ac-tx);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .35s forwards}
+.tk{background:var(--sky);border-radius:18px;padding:12px 14px;margin:14px 0;text-align:left}
+.cf{position:fixed;left:50%;top:55%;width:8px;height:12px;border-radius:2px;z-index:30;pointer-events:none}
+.lang{position:fixed;inset:0;z-index:20;background:var(--ac);color:var(--ac-tx);display:flex;align-items:center;justify-content:center;padding:24px;transition:transform .5s cubic-bezier(.7,0,.3,1)}
+.lang.hide{transform:translateY(-100%)}
+.lw{width:100%;max-width:380px}
+.lw h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.lw p{margin:6px 0 24px;opacity:.7;font-size:14px}
+.lw button.lb{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);color:var(--tx);border-radius:22px;padding:20px 22px;margin-top:12px;font-size:20px;font-weight:800;box-shadow:0 8px 22px rgba(70,55,10,.14);animation:in .55s cubic-bezier(.2,.9,.3,1.15) both}
+.lw button.lb:nth-of-type(2){animation-delay:.08s}.lw button.lb:nth-of-type(3){animation-delay:.16s}
+.lw button.lb span{font-size:13px;font-weight:800;background:var(--ac);color:var(--ac-tx);border-radius:10px;padding:5px 10px}
+.tabs{display:flex;gap:4px;margin-top:14px;background:rgba(0,0,0,.1);border-radius:16px;padding:4px;max-width:260px}.tabs button{flex:1;padding:10px 8px;border-radius:12px;font-weight:800;font-size:14px}.tabs button.on{background:var(--card);color:var(--tx)}.hm{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="lang" id="lang">
-  <h1>Tilni tanlang<small>Выберите язык · Choose language</small></h1>
-  <button class="lb" data-l="uz"><span class="flag">🇺🇿</span>O'zbekcha</button>
-  <button class="lb" data-l="ru"><span class="flag">🇷🇺</span>Русский</button>
-  <button class="lb" data-l="en"><span class="flag">🇬🇧</span>English</button>
+<div class="hero"><button class="lg" id="lg" aria-label="Language"></button><h1 data-i="title"></h1><small data-i="sub"></small><div class="tabs"><button id="tbT" data-m="taxi" data-i="tabT"></button><button id="tbP" data-m="post" data-i="tabP"></button></div></div>
+
+<div class="card">
+  <div class="route">
+    <button class="pt" id="pFrom"><i class="dot"></i><div><span data-i="from"></span><b id="fromT"></b></div></button>
+    <button class="pt" id="pTo"><i class="dot b"></i><div><span data-i="to"></span><b id="toT"></b></div></button>
+    <button class="swap" id="swap" aria-label="⇅">⇅</button>
+  </div>
+  <div class="row">
+    <button class="chip px hm" id="itemBtn"><span data-i="it"></span><b id="itemT"></b></button>
+    <button class="chip tx" id="seatBtn"><span data-i="pax"></span><b id="seatT"></b></button>
+    <button class="chip" id="payBtn"><span data-i="pay"></span><b id="payT"></b></button>
+  </div>
+  <div class="row"><label class="chip"><span data-i="phone"></span><input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="+998"></label></div>
+  <div class="row"><label class="chip"><span data-i="addr"></span><input type="text" id="ad" autocomplete="street-address" data-ph="addrPh"></label></div>
+  <div class="row"><button class="chip" id="locBtn"><span data-i="loc"></span><b id="locT"></b></button></div>
+  <div class="row px hm"><label class="chip"><span data-i="rph"></span><input type="tel" id="rph" inputmode="tel" placeholder="+998"></label></div>
+  <div class="row px hm"><label class="chip"><span data-i="radr"></span><input type="text" id="radr" data-ph="radrPh"></label></div>
+  <div class="row px hm"><label class="chip"><span data-i="wt"></span><input type="text" id="wt" inputmode="decimal" data-ph="wtPh"></label></div>
+  <div class="row"><label class="chip"><span data-i="price"></span><input type="text" id="pr" inputmode="numeric" placeholder="0"></label></div>
 </div>
 
-<div class="orb o1"></div><div class="orb o2"></div>
-<div class="wrap">
-  <div class="brand">Angren Toshkent Taxi</div>
+<div class="card"><div class="row" style="margin-top:0">
+  <label class="chip"><span data-i="date"></span><input type="date" id="dt"></label>
+  <label class="chip"><span data-i="time"></span><input type="time" id="tm"></label>
+</div></div>
 
-  <div class="seg" id="seg"><i></i>
-    <button class="on" data-m="taxi" data-t="taxi">Taksi</button>
-    <button data-m="mail" data-t="mail">Pochta</button>
-  </div>
+<div class="bar"><button class="cta" id="go"><span data-i="cta"></span><span id="price"></span></button></div>
 
-  <div class="card">
-    <div class="route">
-      <div class="city" id="from"><span data-t="from">Qayerdan</span><i style="font-style:normal"></i></div>
-      <button class="swap" id="swap" aria-label="⇄">⇄</button>
-      <div class="city" id="to" style="text-align:right"><span data-t="to">Qayerga</span><i style="font-style:normal"></i></div>
-    </div>
-  </div>
+<div class="sheet" id="sheet"><div class="pan" id="pan"></div></div>
 
-  <div class="card" id="c-pax">
-    <h3 data-t="pax">Nechta yo'lovchi?</h3>
-    <div class="tiles" id="tiles">
-      <button class="tile on" data-n="1"><span class="e">🧍</span>1<small data-t="ppl">kishi</small></button>
-      <button class="tile" data-n="2"><span class="e">👫</span>2<small data-t="ppl">kishi</small></button>
-      <button class="tile" data-n="3"><span class="e">👨‍👩‍👦</span>3<small data-t="ppl">kishi</small></button>
-      <button class="tile" data-n="4"><span class="e">🚗</span>4<small data-t="ppl">kishi</small></button>
-    </div>
-  </div>
-
-  <div class="card hide" id="c-mail">
-    <h3 data-t="desc">Nima jo'natasiz?</h3>
-    <div class="field"><textarea id="desc" rows="2" data-p="descp"></textarea></div>
-    <h3 style="margin-top:16px" data-t="rphone">Qabul qiluvchining telefoni</h3>
-    <div class="field"><input id="rphone" type="tel" inputmode="tel" value="+998 "></div>
-  </div>
-
-  <div class="card" id="c-price">
-    <h3 id="ptitle">Qancha to'laysiz?</h3>
-        <div class="field big" id="pfield"><input id="price" inputmode="numeric" data-p="pricep"><span id="psuf">so'm</span></div>
-  </div>
-
-  
-  <div class="card" id="c-addr">
-    <h3 data-t="addr">Manzil</h3>
-    <div class="field"><textarea id="addr" rows="2" data-p="addrp"></textarea></div>
-    <button class="loc" id="loc"><span class="pin">📍</span><span id="loct" data-t="loc">Joylashuvimni yuborish</span></button>
-    <div class="hint" data-t="hint">Joylashuv ixtiyoriy, manzilni yozsangiz ham bo'ladi</div>
-  </div>
-  <div class="err" id="err"></div>
-</div>
-
-<div class="bar"><button class="go" id="go"><span id="gt"></span><span class="sum" id="sumt"></span><i class="spin2"></i></button></div>
-
-<div class="done" id="done" role="status">
-  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><path d="M36 62l16 16 32-34"/></svg>
-  <h2 data-t="sent">Zakaz yuborildi</h2>
-  <p data-t="sentp"></p>
-  <button id="close" data-t="close">Yopish</button>
-</div>
+<div class="lang hide" id="lang" style="display:none"><div class="lw">
+  <h2>Tilni tanlang</h2><p>Выберите язык · Choose language</p>
+  <button class="lb" data-l="uz">O‘zbekcha<span>UZ</span></button>
+  <button class="lb" data-l="ru">Русский<span>RU</span></button>
+  <button class="lb" data-l="en">English<span>EN</span></button>
+</div></div>
 
 <script>
-const WORKER = "https://ancient-king-4066.uzbekuzbekuzbek888.workers.dev"; // Worker manzilingiz
-const T = {
- uz:{taxi:"Taksi",mail:"Pochta",from:"Qayerdan",to:"Qayerga",tk:"Toshkent",an:"Angren",pax:"Nechta yo'lovchi?",ppl:"kishi",
-  desc:"Nima jo'natasiz?",descp:"Masalan: hujjat, kichik quti",rphone:"Qabul qiluvchining telefoni",
-  pt:"Narx",fx1:"90 000 so'm",fxn:"90 000 so'mdan",perp:"kishi boshiga",pm:"Yetkazish uchun qancha to'laysiz?",pricep:"Summani yozing",sum_:"so'm",sumd:"so'mdan",
-  phone:"Telefon raqamingiz",addr:"Manzil",addrp:"Mahalla, ko'cha, uy yoki mo'ljal",loc:"Joylashuvimni yuborish",locb:"Aniqlanmoqda...",locok:"✅ Joylashuv qo'shildi",
-  hint:"Joylashuv ixtiyoriy, manzilni yozsangiz ham bo'ladi",gotaxi:"Taksi chaqirish",gomail:"Pochta jo'natish",sending:"Yuborilmoqda",
-  sent:"Zakaz yuborildi",sentp:"Haydovchi qabul qilishi bilan u sizga o'zi qo'ng'iroq qiladi.",close:"Yopish",
-  e_price:"Qancha to'lashingizni kiriting",e_phone:"Telefon raqamini to'liq kiriting",e_addr:"Manzilni yozing yoki joylashuvingizni yuboring",
-  e_desc:"Nima jo'natishingizni yozing",e_rphone:"Qabul qiluvchining raqamini to'liq kiriting",e_net:"Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",e_loc:"Joylashuvni olib bo'lmadi. Manzilni yozib qoldiring."},
- ru:{taxi:"Такси",mail:"Почта",from:"Откуда",to:"Куда",tk:"Ташкент",an:"Ангрен",pax:"Сколько пассажиров?",ppl:"чел.",
-  desc:"Что отправляете?",descp:"Например: документы, небольшая коробка",rphone:"Телефон получателя",
-  pt:"Цена",fx1:"90 000 сум",fxn:"от 90 000 сум",perp:"за человека",pm:"Сколько заплатите за доставку?",pricep:"Введите сумму",sum_:"сум",sumd:"сум (от)",
-  phone:"Ваш номер телефона",addr:"Адрес",addrp:"Махалля, улица, дом или ориентир",loc:"Отправить геолокацию",locb:"Определяем...",locok:"✅ Геолокация добавлена",
-  hint:"Геолокация необязательна — можно просто написать адрес",gotaxi:"Вызвать такси",gomail:"Отправить посылку",sending:"Отправляем",
-  sent:"Заказ отправлен",sentp:"Как только водитель примет заказ, он сам вам позвонит.",close:"Закрыть",
-  e_price:"Укажите, сколько готовы заплатить",e_phone:"Введите номер телефона полностью",e_addr:"Напишите адрес или отправьте геолокацию",
-  e_desc:"Напишите, что отправляете",e_rphone:"Введите номер получателя полностью",e_net:"Не удалось отправить. Проверьте интернет и попробуйте снова.",e_loc:"Не удалось получить геолокацию. Напишите адрес."},
- en:{taxi:"Taxi",mail:"Parcel",from:"From",to:"To",tk:"Tashkent",an:"Angren",pax:"How many passengers?",ppl:"pax",
-  desc:"What are you sending?",descp:"E.g. documents, a small box",rphone:"Recipient's phone",
-  pt:"Price",fx1:"90,000 UZS",fxn:"from 90,000 UZS",perp:"per person",pm:"How much will you pay for delivery?",pricep:"Enter the amount",sum_:"UZS",sumd:"UZS (from)",
-  phone:"Your phone number",addr:"Address",addrp:"District, street, house or landmark",loc:"Share my location",locb:"Locating...",locok:"✅ Location added",
-  hint:"Location is optional, you can just type the address",gotaxi:"Order a taxi",gomail:"Send parcel",sending:"Sending",
-  sent:"Order sent",sentp:"As soon as a driver accepts, they will call you.",close:"Close",
-  e_price:"Enter how much you will pay",e_phone:"Enter your full phone number",e_addr:"Type your address or share your location",
-  e_desc:"Describe what you are sending",e_rphone:"Enter the recipient's full number",e_net:"Could not send. Check your connection and try again.",e_loc:"Could not get your location. Please type the address."}
+var $=function(i){return document.getElementById(i)};
+var T={
+uz:{title:"Angren ⇄ Toshkent",sub:"Shaharlararo yo‘l, taxminan 1 soat 30 daqiqa",from:"Qayerdan",to:"Qayerga",pax:"Yo‘lovchi",pay:"To‘lov",phone:"Telefon raqam",addr:"Aniq manzil",addrPh:"Ko‘cha, uy, mo‘ljal",price:"To‘laydigan summa (so‘m)",date:"Sana",time:"Vaqt",cta:"Buyurtma berish",n:function(k){return k+" kishi"},cash:"Naqd",card:"Karta",payT:"To‘lov usuli",paxT:"Yo‘lovchilar soni",adults:"Kattalar",ready:"Tayyor",srch:"Tuman yoki bekatni qidiring",eDT:"Sana va vaqtni kiriting",ePh:"Telefon raqamni kiriting",eAd:"Aniq manzilni kiriting",ePr:"To‘lov summasini kiriting",conf:"Buyurtmani tasdiqlang",route:"Yo‘nalish",total:"Jami",book:"Band qilish",sent:"Buyurtma yuborildi",sentB:"Taksi haydovchilari guruhiga tushdi",sentS:"Haydovchi qabul qilgach, Telegram orqali xabar keladi.",demo:" (Demo: Telegram tashqarisida guruhga yuborilmaydi.)",close:"Yopish",ok:"Tushunarli",cur:"so‘m",loc:"Mening lokatsiyam",locAsk:"📍 Lokatsiyani qo‘shish",locWait:"Aniqlanmoqda…",locOk:"✓ Lokatsiya qo‘shildi",locErr:"Ruxsat berilmadi, qayta bosing",ePast:"Vaqt o‘tib ketgan, yangi vaqtni tanlang",tabT:"Taksi",tabP:"Pochta",p_title:"Angren ⇄ Toshkent pochta",p_sub:"Haydovchi orqali posilka va xat yetkazish",p_cta:"Pochta yuborish",p_phone:"Sizning telefon raqamingiz",p_addr:"Olib ketish manzili",p_price:"Yetkazish narxi (so‘m)",it:"Nima yuboriladi",it0:"Hujjat",it1:"Paket",it2:"Quti",it3:"Boshqa",wt:"Og‘irligi (kg)",wtPh:"Masalan, 2",kg:"kg",rph:"Qabul qiluvchi telefoni",radr:"Yetkazish manzili",radrPh:"Ko‘cha, uy, mo‘ljal",eWt:"Og‘irligini kiriting",eRp:"Qabul qiluvchi telefonini kiriting",eRa:"Yetkazish manzilini kiriting",p_sentB:"Pochta haydovchilar guruhiga tushdi",p_sentS:"Haydovchi qabul qilgach, Telegram orqali xabar keladi."},
+ru:{title:"Ангрен ⇄ Ташкент",sub:"Межгород, примерно 1 ч 30 мин",from:"Откуда",to:"Куда",pax:"Пассажиры",pay:"Оплата",phone:"Номер телефона",addr:"Точный адрес",addrPh:"Улица, дом, ориентир",price:"Сумма к оплате (сум)",date:"Дата",time:"Время",cta:"Заказать",n:function(k){return k+" чел."},cash:"Наличные",card:"Карта",payT:"Способ оплаты",paxT:"Количество пассажиров",adults:"Взрослые",ready:"Готово",srch:"Найдите район или станцию",eDT:"Укажите дату и время",ePh:"Укажите номер телефона",eAd:"Укажите точный адрес",ePr:"Укажите сумму оплаты",conf:"Подтвердите заказ",route:"Маршрут",total:"Итого",book:"Забронировать",sent:"Заказ отправлен",sentB:"Заказ попал в группу таксистов",sentS:"Когда водитель примет заказ, вы получите сообщение в Telegram.",demo:" (Демо: вне Telegram заказ в группу не отправляется.)",close:"Закрыть",ok:"Понятно",cur:"сум",loc:"Моя геолокация",locAsk:"📍 Добавить геолокацию",locWait:"Определяется…",locOk:"✓ Геолокация добавлена",locErr:"Нет доступа, нажмите ещё раз",ePast:"Это время уже прошло, выберите другое",tabT:"Такси",tabP:"Почта",p_title:"Ангрен ⇄ Ташкент почта",p_sub:"Доставка посылок и писем с водителем",p_cta:"Отправить посылку",p_phone:"Ваш номер телефона",p_addr:"Адрес забора",p_price:"Стоимость доставки (сум)",it:"Что отправляете",it0:"Документы",it1:"Пакет",it2:"Коробка",it3:"Другое",wt:"Вес (кг)",wtPh:"Например, 2",kg:"кг",rph:"Телефон получателя",radr:"Адрес доставки",radrPh:"Улица, дом, ориентир",eWt:"Укажите вес",eRp:"Укажите телефон получателя",eRa:"Укажите адрес доставки",p_sentB:"Посылка попала в группу водителей",p_sentS:"Когда водитель примет, вы получите сообщение в Telegram."},
+en:{title:"Angren ⇄ Tashkent",sub:"Intercity ride, about 1 h 30 min",from:"From",to:"To",pax:"Passengers",pay:"Payment",phone:"Phone number",addr:"Exact address",addrPh:"Street, house, landmark",price:"Amount you pay (UZS)",date:"Date",time:"Time",cta:"Order a ride",n:function(k){return k+(k>1?" passengers":" passenger")},cash:"Cash",card:"Card",payT:"Payment method",paxT:"Number of passengers",adults:"Adults",ready:"Done",srch:"Search district or station",eDT:"Enter date and time",ePh:"Enter phone number",eAd:"Enter exact address",ePr:"Enter the amount you pay",conf:"Confirm your order",route:"Route",total:"Total",book:"Book now",sent:"Order sent",sentB:"Your order reached the taxi drivers group",sentS:"You will get a Telegram message when a driver accepts.",demo:" (Demo: outside Telegram nothing is sent to the group.)",close:"Close",ok:"Got it",cur:"UZS",loc:"My location",locAsk:"📍 Add my location",locWait:"Locating…",locOk:"✓ Location added",locErr:"Access denied, tap to retry",ePast:"That time has passed, pick a new one",tabT:"Taxi",tabP:"Parcel",p_title:"Angren ⇄ Tashkent parcel",p_sub:"Parcels and letters delivered by a driver",p_cta:"Send a parcel",p_phone:"Your phone number",p_addr:"Pickup address",p_price:"Delivery price (UZS)",it:"What are you sending",it0:"Documents",it1:"Package",it2:"Box",it3:"Other",wt:"Weight (kg)",wtPh:"E.g. 2",kg:"kg",rph:"Recipient phone",radr:"Delivery address",radrPh:"Street, house, landmark",eWt:"Enter the weight",eRp:"Enter recipient phone",eRa:"Enter delivery address",p_sentB:"Your parcel reached the drivers group",p_sentS:"You will get a Telegram message when a driver accepts."}
 };
-const UZ = { tk:"Toshkent", an:"Angren" };
-const tg = window.Telegram?.WebApp; tg?.ready(); tg?.expand();
-tg?.setHeaderColor?.("#070B1F"); tg?.setBackgroundColor?.("#070B1F");
-const $ = id => document.getElementById(id);
-let L = "uz", mode = "taxi", a = "tk", b = "an", pax = 1, lat = null, lon = null;
-const hap = t => tg?.HapticFeedback?.impactOccurred?.(t || "light");
-const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-const tr = k => T[L][k];
+var CITY={uz:["Angren shahri","Ohangaron shahri","Olmaliq shahri"],ru:["Ангрен","Ахангаран","Алмалык"],en:["Angren","Akhangaran","Almalyk"]};
+var DIST={
+uz:["Bektemir tumani","Chilonzor tumani","Mirobod tumani","Mirzo Ulug‘bek tumani","Olmazor tumani","Sergeli tumani","Shayxontohur tumani","Uchtepa tumani","Yakkasaroy tumani","Yangihayot tumani","Yashnobod tumani","Yunusobod tumani","Toshkent aeroporti"],
+ru:["Бектемирский район","Чиланзарский район","Миробадский район","Мирзо-Улугбекский район","Алмазарский район","Сергелийский район","Шайхантахурский район","Учтепинский район","Яккасарайский район","Янгихаётский район","Яшнабадский район","Юнусабадский район","Аэропорт Ташкента"],
+en:["Bektemir district","Chilonzor district","Mirobod district","Mirzo Ulugbek district","Olmazor district","Sergeli district","Shayxontohur district","Uchtepa district","Yakkasaroy district","Yangihayot district","Yashnobod district","Yunusobod district","Tashkent Airport"]};
+var METRO=[
+{uz:["Olmazor","Chilonzor","Mirzo Ulug‘bek","Novza","Milliy bog‘","Xalqlar do‘stligi","Paxtakor","Mustaqillik maydoni","Amir Temur xiyoboni","Hamid Olimjon","Pushkin","Buyuk Ipak Yo‘li"],ru:["Алмазар","Чиланзар","Мирзо Улугбек","Новза","Миллий бог","Дружбы народов","Пахтакор","Площадь Независимости","Проспект Амира Темура","Хамида Алимджана","Пушкинская","Великий Шёлковый путь"]},
+{uz:["Beruniy","Tinchlik","Chorsu","G‘afur G‘ulom","Alisher Navoiy","O‘zbekiston","Kosmonavtlar","Oybek","Toshkent","Mashinasozlar","Do‘stlik"],ru:["Беруни","Тинчлик","Чорсу","Гафура Гуляма","Алишера Навои","Узбекистан","Космонавтов","Ойбек","Ташкент","Машиностроителей","Дустлик"]},
+{uz:["Ming O‘rik","Yunus Rajabiy","Abdulla Qodiriy","Minor","Bodomzor","Shahriston","Yunusobod","Turkiston"],ru:["Минг Урик","Юнуса Раджаби","Абдуллы Кадыри","Минор","Бодомзор","Шахристан","Юнусабад","Туркестан"]},
+{uz:["Texnopark","Yashnobod","Tuzel","Olmos","Rohat","Yangiobod","Qo‘ylik","Matonat","Qiyot","Tolariq","Xonobod","Quruvchilar","Turon","Qipchoq"],ru:["Технопарк","Яшнабад","Тузель","Олмос","Рохат","Янгиабад","Куйлюк","Матонат","Кият","Толарик","Хонабад","Курувчилар","Турон","Кипчак"]},
+{uz:["Choshtepa","O‘zgarish","Sergeli","Yangihayot","Chinor"],ru:["Чоштепа","Узгариш","Сергели","Янгихает","Чинор"]}];
+var GT={
+uz:["Tumanlar va aeroport","Metro: Chilonzor liniyasi","Metro: O‘zbekiston liniyasi","Metro: Yunusobod liniyasi","Metro: Yer usti halqa liniyasi","Metro: Sergeli liniyasi"],
+ru:["Районы и аэропорт","Метро: Чиланзарская линия","Метро: Узбекистанская линия","Метро: Юнусабадская линия","Метро: Надземное кольцо","Метро: Сергелийская линия"],
+en:["Districts and airport","Metro: Chilonzor line","Metro: O‘zbekiston line","Metro: Yunusobod line","Metro: Ground ring line","Metro: Sergeli line"]};
 
-function render() {
-  document.querySelectorAll("[data-t]").forEach(e => e.textContent = tr(e.dataset.t));
-  document.querySelectorAll("[data-p]").forEach(e => e.placeholder = tr(e.dataset.p));
-  $("from").querySelector("i").textContent = tr(a); $("to").querySelector("i").textContent = tr(b);
-  $("gt").textContent = tr(mode === "taxi" ? "gotaxi" : "gomail");
-  document.documentElement.lang = L; fx(); sum();
-}
-document.addEventListener("pointerdown", e => {
-  const x = e.target.closest("button"); if (!x) return;
-  const r = x.getBoundingClientRect(), s = Math.max(r.width, r.height) / 4, d = document.createElement("span");
-  d.className = "rip"; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
-  x.appendChild(d); setTimeout(() => d.remove(), 650);
-});
-function fx() {
-  const up = mode === "taxi" && pax > 1;
-  $("psuf").textContent = tr(up ? "sumd" : "sum_");
-  $("ptitle").textContent = mode === "taxi" ? tr("pt") + (pax > 1 ? " · " + tr("perp") : "") : tr("pm");
-  const f = $("psuf"); f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop");
-}
-function sum() { if (mode === "taxi") { $("sumt").textContent = ""; return; } const p = +$("price").value.replace(/\D/g, ""); $("sumt").textContent = p ? "· " + fmt(mode === "taxi" ? p * pax : p) + " " + tr("sum_") : ""; }
-function bad(id, k) { const c = $(id); c.classList.remove("bad"); void c.offsetWidth; c.classList.add("bad"); c.scrollIntoView({behavior:"smooth", block:"center"}); $("err").textContent = tr(k); tg?.HapticFeedback?.notificationOccurred?.("error"); }
-const phoneMask = e => { const d = e.target.value.replace(/\D/g, "").replace(/^998/, "").slice(0, 9);
-  e.target.value = "+998 " + [d.slice(0,2), d.slice(2,5), d.slice(5,7), d.slice(7,9)].filter(Boolean).join(" "); };
+var L="uz",S={rev:false,from:0,to:0,seats:1,pay:"cash",date:"",time:"",mode:"taxi",item:0};
+var TICK='<svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+function t(k,a){var v=S.mode=="post"&&T[L]["p_"+k]!==undefined?T[L]["p_"+k]:T[L][k];return typeof v=="function"?v(a):v}
+function lists(l){var tosh=DIST[l].slice(),gh={0:GT[l][0]},suf=l=="ru"?" (метро)":" (metro)";
+METRO.forEach(function(m,i){gh[tosh.length]=GT[l][i+1];(m[l]||m.uz).forEach(function(n){tosh.push((l=="en"?n.replace(/[‘’]/g,""):n)+suf)})});
+return {angren:CITY[l],tosh:tosh,gh:gh}}
+function pts(l){var z=lists(l||L);return S.rev?[z.tosh,z.angren]:[z.angren,z.tosh]}
+function tf(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" "+t("cur")}
+function cost(){return parseInt(($("pr").value||"").replace(/\D/g,""),10)||0}
+function fd(v){var a=(v||"").split("-");return a.length==3?a[2]+"."+a[1]+"."+a[0]:v}
+function bump(el){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function setT(id,v){var el=$(id);if(el.textContent!==v){el.textContent=v;bump(el)}}
+function render(){var p=pts();setT("fromT",p[0][S.from]||p[0][0]);setT("toT",p[1][S.to]||p[1][0]);setT("seatT",t("n",S.seats));setT("payT",t(S.pay));setT("price",cost()?tf(cost()):"");setT("itemT",t("it"+S.item));if(!S.locBusy)setT("locT",S.lat!=null?t("locOk"):t("locAsk"))}
+function applyLang(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}
+document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+$("lg").textContent=l.toUpperCase();
+var P=S.mode=="post";document.querySelectorAll(".tx").forEach(function(e){e.classList.toggle("hm",P)});document.querySelectorAll(".px").forEach(function(e){e.classList.toggle("hm",!P)});
+$("tbT").classList.toggle("on",!P);$("tbP").classList.toggle("on",P);render()}
+function openLang(){var e=$("lang");e.style.display="flex";void e.offsetWidth;e.classList.remove("hide")}
+function closeLang(){var e=$("lang");e.classList.add("hide");setTimeout(function(){e.style.display="none"},520)}
+function sheet(h){$("pan").innerHTML=h;$("sheet").classList.add("show");$("pan").querySelectorAll(".opt").forEach(function(o,i){o.style.animationDelay=i*40+"ms"})}
+function close(){$("sheet").classList.remove("show")}
+function shake(){document.querySelector(".hero+.card").animate([{transform:"translateX(0)"},{transform:"translateX(-9px)"},{transform:"translateX(9px)"},{transform:"translateX(-5px)"},{transform:"translateX(0)"}],{duration:380})}
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var c=["#f5c93b","#27251c","#ffe68a","#2f8f5b","#ffffff"];for(var i=0;i<36;i++){var e=document.createElement("i");e.className="cf";e.style.background=c[i%5];document.body.appendChild(e);var a=Math.random()*Math.PI*2,v=120+Math.random()*220;e.animate([{transform:"translate(-50%,0) rotate(0)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*v+"px),"+(Math.sin(a)*v-80)+"px) rotate("+Math.random()*720+"deg)",opacity:1,offset:.6},{transform:"translate(calc(-50% + "+Math.cos(a)*v*1.1+"px),"+(Math.sin(a)*v+260)+"px) rotate(900deg)",opacity:0}],{duration:1400+Math.random()*600,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(el){return function(){el.remove()}})(e)}}
+function tgSend(d){try{var W=window.Telegram&&window.Telegram.WebApp;if(W&&W.platform&&W.platform!=="unknown"){W.sendData(d);return true}}catch(e){}
+try{var inTg=/tgWebApp/.test(location.hash)||!!window.TelegramWebviewProxy;if(!inTg)return false;if(window.TelegramWebviewProxy){TelegramWebviewProxy.postEvent("web_app_data_send",JSON.stringify({data:d}));return true}parent.postMessage(JSON.stringify({eventType:"web_app_data_send",eventData:{data:d}}),"*");return true}catch(e){return false}}
 
-$("lang").onclick = e => {
-  const x = e.target.closest(".lb"); if (!x) return;
-  L = x.dataset.l; hap("medium"); render(); setTimeout(() => $("lang").classList.add("out"), 150);
-};
-$("seg").onclick = e => {
-  const x = e.target.closest("button"); if (!x) return;
-  mode = x.dataset.m; hap();
-  document.querySelectorAll("#seg button").forEach(s => s.classList.toggle("on", s === x));
-  $("seg").classList.toggle("m", mode === "mail");
-  $("c-pax").classList.toggle("hide", mode === "mail"); $("c-mail").classList.toggle("hide", mode === "taxi");
-  $("price").value = ""; sum();
-  render();
-};
-$("swap").onclick = () => {
-  [a, b] = [b, a]; hap("medium");
-  $("swap").classList.add("spin"); setTimeout(() => $("swap").classList.remove("spin"), 650);
-  render();
-  for (const id of ["from", "to"]) { const c = $(id); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
-};
-$("tiles").onclick = e => {
-  const t = e.target.closest(".tile"); if (!t) return;
-  document.querySelectorAll(".tile").forEach(x => x.classList.toggle("on", x === t)); pax = +t.dataset.n; hap(); fx(); sum();
-};
-$("price").oninput = e => { const d = e.target.value.replace(/\D/g, "").slice(0, 7); e.target.value = d ? fmt(d) : ""; sum(); };
-$("rphone").oninput = phoneMask;
-$("loc").onclick = () => {
-  const B = $("loc"); B.classList.add("busy"); $("loct").textContent = tr("locb"); hap();
-  const fail = () => { B.classList.remove("busy"); $("loct").textContent = tr("loc"); $("err").textContent = tr("e_loc"); };
-  if (!navigator.geolocation) return fail();
-  navigator.geolocation.getCurrentPosition(p => {
-    lat = p.coords.latitude; lon = p.coords.longitude; B.classList.remove("busy"); B.classList.add("ok");
-    $("loct").textContent = tr("locok"); $("err").textContent = ""; tg?.HapticFeedback?.notificationOccurred?.("success");
-  }, fail, { enableHighAccuracy: true, timeout: 12000 });
-};
-$("go").onclick = async () => {
-  const price = +$("price").value.replace(/\D/g, ""), addr = $("addr").value.trim(), desc = $("desc").value.trim(), rp = $("rphone").value.replace(/\D/g, "");
-  if (mode === "mail") { if (desc.length < 3) return bad("c-mail", "e_desc"); if (rp.length !== 12) return bad("c-mail", "e_rphone"); }
-  if (price < 1000) return bad("c-price", "e_price");
-  if (addr.length < 4 && lat === null) return bad("c-addr", "e_addr");
-  $("err").textContent = ""; $("go").disabled = true; $("go").classList.add("load"); $("gt").textContent = tr("sending");
-  if (tg?.initDataUnsafe?.user && !tg.initDataUnsafe.user.allows_write_to_pm)
-    await new Promise(r => { setTimeout(r, 15000); try { tg.requestWriteAccess(() => r()); } catch { r(); } });
-  try {
-    const r = await fetch(WORKER + "/order", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData: tg?.initData || "", type: mode, from: UZ[a], to: UZ[b], pax, price, lang: L, addr, lat, lon, desc, rphone: "+" + rp }) });
-    if (!r.ok) throw 0;
-    tg?.HapticFeedback?.notificationOccurred?.("success"); $("done").classList.add("show");
-  } catch (_) { $("err").textContent = tr("e_net"); $("go").disabled = false; $("go").classList.remove("load"); render(); }
-};
-$("close").onclick = () => tg ? tg.close() : location.reload();
-render();
+function pick(which){var z=lists(L),pp=S.rev?[z.tosh,z.angren]:[z.angren,z.tosh],p=pp[which],tl=p===z.tosh,cur=which?S.to:S.from;
+sheet('<h3>'+t(which?"to":"from")+'</h3>'+(tl?'<div class="srch"><input id="q" type="search" placeholder="'+t("srch")+'" autocomplete="off"></div>':'')+p.map(function(x,i){return (tl&&z.gh[i]?'<div class="gh">'+z.gh[i]+'</div>':'')+'<button class="opt" data-w="'+which+'" data-x="'+i+'">'+x+(i==cur?TICK:"")+'</button>'}).join(""));
+if(tl)$("q").oninput=function(){var v=this.value.toLowerCase().trim();document.querySelectorAll("#pan .opt").forEach(function(o){o.style.display=o.textContent.toLowerCase().indexOf(v)<0?"none":""});document.querySelectorAll("#pan .gh").forEach(function(g){g.style.display=v?"none":""})}}
+$("pFrom").onclick=function(){pick(0)};$("pTo").onclick=function(){pick(1)};
+$("swap").onclick=function(){S.rev=!S.rev;S.from=0;S.to=0;this.classList.toggle("r");var r=document.querySelector(".route");r.classList.remove("swp");void r.offsetWidth;r.classList.add("swp");render()};
+$("seatBtn").onclick=function(){sheet('<h3>'+t("paxT")+'</h3><div class="step"><b>'+t("adults")+'</b><div><button id="mn">−</button><b id="sv">'+S.seats+'</b><button id="pl">+</button></div></div><button class="cta" id="ok"><span>'+t("ready")+'</span></button>');
+$("mn").onclick=function(){S.seats=Math.max(1,S.seats-1);$("sv").textContent=S.seats;bump($("sv"))};$("pl").onclick=function(){S.seats=Math.min(4,S.seats+1);$("sv").textContent=S.seats;bump($("sv"))};$("ok").onclick=function(){close();render()}};
+$("payBtn").onclick=function(){sheet('<h3>'+t("payT")+'</h3>'+["cash","card"].map(function(x){return '<button class="opt" data-p="'+x+'">'+t(x)+(x==S.pay?TICK:"")+'</button>'}).join(""))};
+$("itemBtn").onclick=function(){sheet('<h3>'+t("it")+'</h3>'+[0,1,2,3].map(function(x){return '<button class="opt" data-it="'+x+'">'+t("it"+x)+(x==S.item?TICK:"")+'</button>'}).join(""))};
+$("locBtn").onclick=function(){if(!navigator.geolocation){$("locT").textContent=t("locErr");return}
+S.locBusy=true;$("locT").textContent=t("locWait");
+navigator.geolocation.getCurrentPosition(function(p){S.locBusy=false;S.lat=+p.coords.latitude.toFixed(6);S.lon=+p.coords.longitude.toFixed(6);render()},function(){S.locBusy=false;S.lat=null;S.lon=null;$("locT").textContent=t("locErr")},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+$("lg").onclick=openLang;
+$("go").onclick=function(){var P=S.mode=="post",ph=$("ph").value.trim(),ad=$("ad").value.trim(),er=!S.date||!S.time?"eDT":new Date(S.date+"T"+S.time).getTime()<Date.now()-6e4?"ePast":ph.replace(/\D/g,"").length<9?"ePh":!ad?"eAd":P&&!parseFloat(($("wt").value||"").replace(",","."))?"eWt":P&&$("rph").value.replace(/\D/g,"").length<9?"eRp":P&&!$("radr").value.trim()?"eRa":!cost()?"ePr":"";
+if(er){shake();sheet('<h3>'+t(er)+'</h3><button class="cta" id="x0"><span>'+t("ok")+'</span></button>');$("x0").onclick=close;return}
+var p=pts();
+sheet('<h3>'+t("conf")+'</h3><div class="sum"><span>'+t("route")+'</span><b>'+p[0][S.from]+' → '+p[1][S.to]+'</b></div><div class="sum"><span>'+t("time")+'</span><b>'+fd(S.date)+', '+S.time+'</b></div>'+(P?'<div class="sum"><span>'+t("it")+'</span><b>'+t("it"+S.item)+', '+$("wt").value+' '+t("kg")+'</b></div><div class="sum"><span>'+t("rph")+'</span><b>'+$("rph").value+'</b></div>':'<div class="sum"><span>'+t("pax")+'</span><b>'+t("n",S.seats)+'</b></div>')+'<div class="sum"><span>'+t("pay")+'</span><b>'+t(S.pay)+'</b></div><div class="sum"><span>'+t("total")+'</span><b>'+tf(cost())+'</b></div><button class="cta" id="cf" style="margin-top:12px"><span>'+t("book")+'</span></button>');
+$("cf").onclick=function(){if(this.classList.contains("busy"))return;var b=this,u=pts("uz"),o={from:u[0][S.from],to:u[1][S.to],date:fd(S.date),time:S.time,seats:S.seats,pay:S.pay=="cash"?"Naqd":"Karta",price:cost(),phone:ph,addr:ad,lang:L};
+o.type=P?"pochta":"taksi";if(S.lat!=null){o.lat=S.lat;o.lon=S.lon}if(P){o.item=T.uz["it"+S.item];o.weight=parseFloat($("wt").value.replace(",","."));o.rphone=$("rph").value.trim();o.raddr=$("radr").value.trim();o.seats=0}
+b.classList.add("busy");b.innerHTML='<i class="spin"></i>';
+setTimeout(function(){var sent=tgSend(JSON.stringify(o));sheet('<div class="done"><svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M24 41l12 12 21-24"/></svg><h3>'+t("sent")+'</h3><div class="tk"><b>'+t("sentB")+'</b><span style="display:block;color:var(--mu);font-size:14px">'+t("sentS")+(sent?"":t("demo"))+'</span></div><button class="cta" id="x"><span>'+t("close")+'</span></button></div>');$("x").onclick=close;boom()},800)}};
+
+document.addEventListener("pointerdown",function(ev){var b=ev.target.closest("button,.chip");if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,sp=document.createElement("span");sp.className="rp";sp.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(ev.clientX-r.left-d/2)+"px;top:"+(ev.clientY-r.top-d/2)+"px";b.appendChild(sp);setTimeout(function(){sp.remove()},650);try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target==$("sheet"))return close();if(!b)return;
+if(b.dataset.l){applyLang(b.dataset.l);closeLang()}
+else if(b.dataset.m){S.mode=b.dataset.m;applyLang(L)}
+else if(b.dataset.it!=null){S.item=+b.dataset.it;close();render()}
+else if(b.dataset.w!=null){if(b.dataset.w=="0")S.from=+b.dataset.x;else S.to=+b.dataset.x;close();render()}
+else if(b.dataset.p){S.pay=b.dataset.p;close();render()}});
+
+var n=new Date(),z2=function(x){return("0"+x).slice(-2)};
+$("dt").min=n.getFullYear()+"-"+z2(n.getMonth()+1)+"-"+z2(n.getDate());
+var h1=new Date(n.getTime()+36e5);S.date=h1.getFullYear()+"-"+z2(h1.getMonth()+1)+"-"+z2(h1.getDate());$("dt").value=S.date;S.time=z2(h1.getHours())+":00";$("tm").value=S.time;
+$("pr").oninput=function(){var d=this.value.replace(/\D/g,"").slice(0,7);this.value=d.replace(/\B(?=(\d{3})+(?!\d))/g," ");render()};
+$("dt").onchange=function(){S.date=this.value};$("tm").onchange=function(){S.time=this.value};
+try{var W0=window.Telegram&&window.Telegram.WebApp;if(W0){W0.ready();W0.expand()}}catch(e){}
+var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+if(saved&&T[saved]){applyLang(saved)}else{applyLang("uz");openLang()}
 </script>
 </body>
 </html>
