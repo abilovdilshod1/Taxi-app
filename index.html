@@ -229,5 +229,21 @@ try{var W0=window.Telegram&&window.Telegram.WebApp;if(W0){W0.ready();W0.expand()
 var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
 if(saved&&T[saved]){applyLang(saved)}else{applyLang("uz");openLang()}
 </script>
+<script>
+// Worker manzilingizni qo'shtirnoq ichiga yozing (oxirida / bo'lmasin)
+var API="";
+var oldSend=tgSend;
+tgSend=function(d){
+  var W=window.Telegram&&window.Telegram.WebApp;
+  if(!(W&&W.initDataUnsafe&&W.initDataUnsafe.user))return oldSend(d);
+  fetch(API+"/order",{method:"POST",body:JSON.stringify({initData:W.initData,order:JSON.parse(d)})})
+  .then(function(r){if(!r.ok)throw 0})
+  .catch(function(){
+    sheet('<h3>Buyurtma yuborilmadi</h3><p>Botga o\'tib /start bosing va pastdagi tugma orqali qayta urinib ko\'ring.</p><button class="cta" id="x"><span>Yopish</span></button>');
+    $("x").onclick=close;
+  });
+  return true;
+};
+</script>
 </body>
 </html>
