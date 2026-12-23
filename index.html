@@ -295,5 +295,37 @@ var go=$("go").onclick.toString()
   .replace('+$("wt").value+','+($("wt").value||"—")+');
 $("go").onclick=eval("("+go+")");
 </script>
+  <script>
+// Sarlavha til tugmasiga urilmasin
+var css=document.createElement("style");
+css.textContent=".hero h1{font-size:22px;padding-right:56px}";
+document.head.appendChild(css);
+
+// Pochtada keraksiz maydonlarni yashirish
+var extra=[$("itemBtn").parentNode,$("ad").closest(".row"),$("dt").closest(".card")];
+T.uz.it0="Pochta";T.ru.it0="Посылка";T.en.it0="Parcel";
+var taxiAddr="";
+$("tbP").addEventListener("click",function(){
+  if(S.mode!="post")taxiAddr=$("ad").value;
+  extra.forEach(function(e){e.classList.add("hm")});
+});
+$("tbT").addEventListener("click",function(){
+  extra.forEach(function(e){e.classList.remove("hm")});
+  if(S.mode=="post")$("ad").value=taxiAddr;
+  S.date=$("dt").value;S.time=$("tm").value;
+});
+
+// Yashirilgan maydonlarni o'zi to'ldiradi
+var send0=$("go").onclick;
+$("go").onclick=function(){
+  if(S.mode=="post"){
+    var d=new Date(Date.now()+6e4);
+    S.date=d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate());
+    S.time=z2(d.getHours())+":"+z2(d.getMinutes());
+    $("ad").value=S.lat!=null?"Lokatsiya yuborilgan":"Telefon orqali aniqlanadi";
+  }
+  send0.call(this);
+};
+</script>
 </body>
 </html>
