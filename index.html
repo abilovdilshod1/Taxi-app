@@ -311,7 +311,6 @@ $("go").onclick=function(){
 };
 </script>
 <style>
-html,body{overflow-x:hidden;overscroll-behavior:none}
 *{touch-action:pan-y}
 .hero{padding-top:calc(26px + max(env(safe-area-inset-top,0px), var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
 .lg{top:calc(18px + max(env(safe-area-inset-top,0px), var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
@@ -332,6 +331,54 @@ try{
   try{el.value=localStorage.getItem("m_"+k)||el.value}catch(e){}
   el.addEventListener("input",function(){try{localStorage.setItem("m_"+k,el.value)}catch(e){}});
 });
+</script>
+<script>
+// Haydovchiga mijoz menyusi yopiq
+try{
+  var RW=window.Telegram.WebApp;
+  if(RW.initData)fetch(API+"/role",{method:"POST",body:JSON.stringify({initData:RW.initData})})
+  .then(function(r){return r.text()}).then(function(t){
+    if(t==="driver")document.body.innerHTML='<div style="padding:120px 24px;text-align:center"><h2>🚖 Siz haydovchisiz</h2><p>Bu bo‘lim faqat mijozlar uchun. Zakaslar haydovchilar guruhida.</p></div>';
+  }).catch(function(){});
+}catch(e){}
+</script>
+<script>
+// Qayerga/qayerdan o'zi tanlanmaydi + oldi o'rindiq
+var chosen=false;
+var PICK={uz:"Tanlang",ru:"Выберите",en:"Choose"};
+var FR={uz:["Oldi o‘rindiq","Kerak emas","✓ Kerak"],ru:["Переднее сиденье","Не нужно","✓ Нужно"],en:["Front seat","Not needed","✓ Needed"]};
+var fr=document.createElement("div");
+fr.className="row tx";
+fr.innerHTML='<button class="chip" id="frBtn"><span id="frL"></span><b id="frT"></b></button>';
+$("seatBtn").parentNode.after(fr);
+var renderOld=render;
+render=function(){
+  renderOld();
+  if(!chosen)$(S.rev?"fromT":"toT").textContent=PICK[L];
+  $("frL").textContent=FR[L][0];$("frT").textContent=FR[L][S.front?2:1];
+};
+$("frBtn").onclick=function(){S.front=!S.front;render()};
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.id=="swap")chosen=false;
+  if(b.id=="okk"&&$("oth").value.trim())chosen=true;
+  if(b.dataset.w!=null&&b.dataset.w==(S.rev?"0":"1")&&!(b.textContent.indexOf("✏️")==0))chosen=true;
+},true);
+var goOld=$("go").onclick;
+$("go").onclick=function(){
+  if(!chosen){
+    var m={uz:"Toshkentdagi manzilni tanlang",ru:"Выберите место в Ташкенте",en:"Choose the place in Tashkent"};
+    shake();sheet('<h3>'+m[L]+'</h3><button class="cta" id="x0"><span>OK</span></button>');$("x0").onclick=close;return;
+  }
+  return goOld.call(this);
+};
+var sendOld=tgSend;
+tgSend=function(d){
+  var o=JSON.parse(d);
+  if(S.front&&o.type=="taksi")o.front=1;
+  return sendOld(JSON.stringify(o));
+};
+render();
 </script>
 </body>
 </html>
