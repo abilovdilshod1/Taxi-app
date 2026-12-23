@@ -374,5 +374,88 @@ $("go").addEventListener("click",function(){
   },500);
 });
 </script>
+  <script>
+// Worker manzili
+var API="https://ancient-king-4066.uzbekuzbekuzbek888.workers.dev";
+
+// Buyurtma yuborish: menu yoki havoladan ochilsa, to'g'ridan-to'g'ri workerga
+var oldSend=tgSend;
+tgSend=function(d){
+  var W=window.Telegram&&window.Telegram.WebApp;
+  if(!(W&&W.initDataUnsafe&&W.initDataUnsafe.user))return oldSend(d);
+  fetch(API+"/order",{method:"POST",body:JSON.stringify({initData:W.initData,order:JSON.parse(d)})})
+  .then(function(r){if(!r.ok)throw 0})
+  .catch(function(){
+    sheet('<h3>Buyurtma yuborilmadi</h3><p>Botga o\'tib /start bosing va qayta urinib ko\'ring.</p><button class="cta" id="x"><span>Yopish</span></button>');
+    $("x").onclick=close;
+  });
+  return true;
+};
+
+// Ko'rinish: qotishni kamaytirish va sarlavha
+var css=document.createElement("style");
+css.textContent=".opt,.pan{animation:none!important;transition:none!important}.rp{display:none}.hero h1{font-size:22px;padding-right:56px}";
+document.head.appendChild(css);
+
+// Vazn ixtiyoriy
+T.uz.wt="Og‘irligi (kg), ixtiyoriy";T.ru.wt="Вес (кг), необязательно";T.en.wt="Weight (kg), optional";
+document.querySelector('[data-i="wt"]').textContent=t("wt");
+var src=$("go").onclick.toString()
+  .replace('P&&!parseFloat(($("wt").value||"").replace(",","."))?"eWt":','')
+  .replace('o.weight=parseFloat($("wt").value.replace(",","."))','o.weight=$("wt").value.trim()||"—"')
+  .replace('+$("wt").value+','+($("wt").value||"—")+');
+var mainGo=eval("("+src+")");
+
+// Metrolar o'rniga "Boshqa"
+METRO.length=0;
+var OT={uz:["Boshqa","Manzilni yozing","Masalan: Abu Saxiy","Tayyor"],ru:["Другое","Напишите адрес","Например: Абу Сахий","Готово"],en:["Other","Type the address","E.g. Abu Saxiy","Done"]};
+var oldLists=lists;
+lists=function(l){var z=oldLists(l);z.tosh.unshift(S.other||OT[l][0]);z.gh={1:z.gh[0]};return z};
+function firstDist(){if(S.rev)S.from=1;else S.to=1;render()}
+firstDist();
+$("swap").addEventListener("click",firstDist);
+var oldPick=pick;
+pick=function(which){
+  oldPick(which);
+  var q=$("q");if(!q)return;
+  var b=document.querySelector("#pan .opt"),m=OT[L];
+  b.textContent="✏️ "+m[0]+(S.other?": "+S.other:"");
+  var search=q.oninput;
+  q.oninput=function(){search.call(this);b.style.display=""};
+  b.onclick=function(e){
+    e.stopPropagation();
+    sheet('<h3>'+m[1]+'</h3><div class="srch"><input id="oth" maxlength="60" placeholder="'+m[2]+'"></div><button class="cta" id="okk"><span>'+m[3]+'</span></button>');
+    $("oth").value=S.other||"";
+    $("okk").onclick=function(){
+      var v=$("oth").value.replace(/[<>&"]/g,"").trim();
+      if(!v){$("oth").focus();return}
+      S.other=v;
+      if(which)S.to=0;else S.from=0;
+      close();render();
+    };
+  };
+};
+
+// Pochta bo'limi qisqartirilgan
+var extra=[$("itemBtn").parentNode,$("ph").closest(".row"),$("ad").closest(".row"),$("dt").closest(".card")];
+$("radr").closest(".row").style.display="none";
+T.uz.it0="Pochta";T.ru.it0="Посылка";T.en.it0="Parcel";
+$("tbP").addEventListener("click",function(){extra.forEach(function(e){e.classList.add("hm")})});
+$("tbT").addEventListener("click",function(){
+  extra.forEach(function(e){e.classList.remove("hm")});
+  S.date=$("dt").value;S.time=$("tm").value;
+});
+$("go").onclick=function(){
+  if(S.mode!="post")return mainGo.call(this);
+  var oldPh=$("ph").value,oldAd=$("ad").value,d=new Date(Date.now()+6e4);
+  S.date=d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate());
+  S.time=z2(d.getHours())+":"+z2(d.getMinutes());
+  $("ph").value=$("rph").value;$("ad").value="—";$("radr").value="—";
+  mainGo.call(this);
+  $("ph").value=oldPh;$("ad").value=oldAd;
+};
+</script>
+</body>
+</html>
 </body>
 </html>
