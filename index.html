@@ -327,5 +327,37 @@ $("go").onclick=function(){
   send0.call(this);
 };
 </script>
+  <script>
+// Sarlavha til tugmasiga urilmasin
+var css=document.createElement("style");
+css.textContent=".hero h1{font-size:22px;padding-right:56px}";
+document.head.appendChild(css);
+
+// Pochtada keraksiz maydonlarni yashirish
+var extra=[$("itemBtn").parentNode,$("ph").closest(".row"),$("ad").closest(".row"),$("dt").closest(".card")];
+$("radr").closest(".row").style.display="none";
+T.uz.it0="Pochta";T.ru.it0="Посылка";T.en.it0="Parcel";
+$("tbP").addEventListener("click",function(){
+  extra.forEach(function(e){e.classList.add("hm")});
+});
+$("tbT").addEventListener("click",function(){
+  extra.forEach(function(e){e.classList.remove("hm")});
+  S.date=$("dt").value;S.time=$("tm").value;
+});
+
+// Yashirilgan maydonlarni o'zi to'ldiradi
+var send0=$("go").onclick;
+$("go").onclick=function(){
+  if(S.mode!="post")return send0.call(this);
+  var oldPh=$("ph").value,oldAd=$("ad").value,d=new Date(Date.now()+6e4);
+  S.date=d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate());
+  S.time=z2(d.getHours())+":"+z2(d.getMinutes());
+  $("ph").value=$("rph").value;
+  $("ad").value="—";
+  $("radr").value="—";
+  send0.call(this);
+  $("ph").value=oldPh;$("ad").value=oldAd;
+};
+</script>
 </body>
 </html>
