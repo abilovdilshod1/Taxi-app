@@ -245,5 +245,43 @@ tgSend=function(d){
   return true;
 };
 </script>
+  <script>
+// Metrolarni olib tashlash va boshiga "Boshqa" qo'shish
+METRO.length=0;
+var OT={
+uz:["Boshqa","Manzilni yozing","Masalan: O‘rikzor, Abu Saxiy, Nazarbek","Tayyor"],
+ru:["Другое","Напишите адрес","Например: Урикзор, Абу Сахий, Назарбек","Готово"],
+en:["Other","Type the address","E.g. Orikzor, Abu Saxiy, Nazarbek","Done"]};
+
+var oldLists=lists;
+lists=function(l){var z=oldLists(l);z.tosh.unshift(S.other||OT[l][0]);z.gh={1:z.gh[0]};return z};
+
+// Boshlang'ich tanlov birinchi tuman bo'lsin
+function firstDist(){if(S.rev)S.from=1;else S.to=1;render()}
+firstDist();
+$("swap").addEventListener("click",firstDist);
+
+var oldPick=pick;
+pick=function(which){
+  oldPick(which);
+  var q=$("q");if(!q)return;
+  var b=document.querySelector("#pan .opt"),m=OT[L];
+  b.innerHTML="✏️ "+m[0]+(S.other?": "+S.other+((which?S.to:S.from)==0?TICK:""):"");
+  var search=q.oninput;
+  q.oninput=function(){search.call(this);b.style.display=""};
+  b.onclick=function(e){
+    e.stopPropagation();
+    sheet('<h3>'+m[1]+'</h3><div class="srch"><input id="oth" maxlength="60" placeholder="'+m[2]+'"></div><button class="cta" id="okk"><span>'+m[3]+'</span></button>');
+    $("oth").value=S.other||"";
+    $("okk").onclick=function(){
+      var v=$("oth").value.replace(/[<>&"]/g,"").trim();
+      if(!v){$("oth").focus();return}
+      S.other=v;
+      if(which)S.to=0;else S.from=0;
+      close();render();
+    };
+  };
+};
+</script>
 </body>
 </html>
