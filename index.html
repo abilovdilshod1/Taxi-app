@@ -380,5 +380,52 @@ tgSend=function(d){
 };
 render();
 </script>
+<script>
+// Ayol yo'lovchi, oxirgi zakasni takrorlash, yordam
+var X={uz:["Yonimda ayol bo‘lsin","Shart emas","✓ Kerak","🔁 Oxirgi zakasni takrorlash","📞 Yordam","Muammoni yozing","Yuborish","✅ Yuborildi","Yuborilmadi"],
+ru:["Рядом женщина","Не важно","✓ Нужно","🔁 Повторить прошлый заказ","📞 Помощь","Опишите проблему","Отправить","✅ Отправлено","Не отправлено"],
+en:["Sit next to a woman","Not needed","✓ Needed","🔁 Repeat last order","📞 Help","Describe the problem","Send","✅ Sent","Not sent"]};
+fr.insertAdjacentHTML("beforeend",'<button class="chip" id="ldBtn"><span id="ldL"></span><b id="ldT"></b></button>');
+var last=null;try{last=JSON.parse(localStorage.getItem("last"))}catch(e){}
+var more=document.createElement("div");
+more.className="card";
+more.innerHTML='<button class="pt tx" id="rpBtn"></button><button class="pt" id="hpBtn"></button>';
+document.querySelector(".bar").before(more);
+var render5=render;
+render=function(){
+  render5();
+  $("ldL").textContent=X[L][0];$("ldT").textContent=X[L][S.lady?2:1];
+  $("rpBtn").textContent=X[L][3];$("rpBtn").style.display=last?"":"none";
+  $("hpBtn").textContent=X[L][4];
+};
+$("ldBtn").onclick=function(){S.lady=!S.lady;render()};
+$("rpBtn").onclick=function(){
+  ["rev","from","to","other","seats","pay","front","lady"].forEach(function(k){S[k]=last[k]});
+  chosen=true;
+  $("pr").value=last.price;
+  render();window.scrollTo(0,0);
+};
+var send5=tgSend;
+tgSend=function(d){
+  var o=JSON.parse(d);
+  if(o.type=="taksi"){
+    if(S.lady)o.lady=1;
+    last={rev:S.rev,from:S.from,to:S.to,other:S.other,seats:S.seats,pay:S.pay,front:S.front,lady:S.lady,price:$("pr").value};
+    try{localStorage.setItem("last",JSON.stringify(last))}catch(e){}
+    render();
+  }
+  return send5(JSON.stringify(o));
+};
+$("hpBtn").onclick=function(){
+  sheet('<h3>'+X[L][5]+'</h3><div class="srch"><input id="hp" maxlength="500"></div><button class="cta" id="hs"><span>'+X[L][6]+'</span></button>');
+  $("hs").onclick=function(){
+    var v=$("hp").value.trim();if(!v)return;
+    var say=function(t){sheet('<h3>'+t+'</h3><button class="cta" id="x0"><span>OK</span></button>');$("x0").onclick=close};
+    fetch(API+"/role",{method:"POST",body:JSON.stringify({initData:((window.Telegram||{}).WebApp||{}).initData,help:v})})
+    .then(function(r){say(X[L][r.ok?7:8])}).catch(function(){say(X[L][8])});
+  };
+};
+render();
+</script>
 </body>
 </html>
