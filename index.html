@@ -292,7 +292,7 @@ pick=function(which){
 };
 
 // Pochta bo'limi qisqartirilgan
-var extra=[$("itemBtn").parentNode,$("ph").closest(".row"),$("ad").closest(".row"),$("dt").closest(".card")];
+var extra=[$("itemBtn").parentNode,$("ad").closest(".row"),$("dt").closest(".card")];
 $("radr").closest(".row").style.display="none";
 T.uz.it0="Pochta";T.ru.it0="Посылка";T.en.it0="Parcel";
 $("tbP").addEventListener("click",function(){extra.forEach(function(e){e.classList.add("hm")})});
@@ -305,7 +305,7 @@ $("go").onclick=function(){
   var oldPh=$("ph").value,oldAd=$("ad").value,d=new Date(Date.now()+6e4);
   S.date=d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate());
   S.time=z2(d.getHours())+":"+z2(d.getMinutes());
-  $("ph").value=$("rph").value;$("ad").value="—";$("radr").value="—";
+  $("ad").value="—";$("radr").value="—";
   mainGo.call(this);
   $("ph").value=oldPh;$("ad").value=oldAd;
 };
@@ -324,6 +324,14 @@ try{
   if(F.disableVerticalSwipes)F.disableVerticalSwipes();
   if((F.platform==="android"||F.platform==="ios")&&F.isVersionAtLeast("8.0"))F.requestFullscreen();
 }catch(e){}
+</script>
+<script>
+// Telefon va manzilni eslab qolish
+["ph","ad","rph"].forEach(function(k){
+  var el=$(k);
+  try{el.value=localStorage.getItem("m_"+k)||el.value}catch(e){}
+  el.addEventListener("input",function(){try{localStorage.setItem("m_"+k,el.value)}catch(e){}});
+});
 </script>
 </body>
 </html>
