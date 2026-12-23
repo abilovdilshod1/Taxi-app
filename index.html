@@ -283,5 +283,17 @@ pick=function(which){
   };
 };
 </script>
+  <script>
+// Pochtada vazn ixtiyoriy
+T.uz.wt="Og‘irligi (kg), ixtiyoriy";
+T.ru.wt="Вес (кг), необязательно";
+T.en.wt="Weight (kg), optional";
+document.querySelector('[data-i="wt"]').textContent=t("wt");
+var go=$("go").onclick.toString()
+  .replace('P&&!parseFloat(($("wt").value||"").replace(",","."))?"eWt":','')
+  .replace('o.weight=parseFloat($("wt").value.replace(",","."))','o.weight=$("wt").value.trim()||"—"')
+  .replace('+$("wt").value+','+($("wt").value||"—")+');
+$("go").onclick=eval("("+go+")");
+</script>
 </body>
 </html>
