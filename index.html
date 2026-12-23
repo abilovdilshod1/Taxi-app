@@ -359,5 +359,20 @@ $("go").onclick=function(){
   $("ph").value=oldPh;$("ad").value=oldAd;
 };
 </script>
+  <script>
+// Vaqtinchalik: xatoni ekranda ko'rsatadi
+function showErr(t){
+  var d=document.createElement("div");
+  d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#c00;color:#fff;padding:12px;font-size:14px";
+  d.textContent="XATO: "+t;
+  document.body.appendChild(d);
+}
+window.onerror=function(msg,src,line){showErr(msg+" ("+line+"-qator)")};
+$("go").addEventListener("click",function(){
+  setTimeout(function(){
+    if(!$("sheet").classList.contains("show"))showErr("tugma bosildi, lekin oyna ochilmadi");
+  },500);
+});
+</script>
 </body>
 </html>
