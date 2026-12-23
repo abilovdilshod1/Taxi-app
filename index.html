@@ -310,5 +310,20 @@ $("go").onclick=function(){
   $("ph").value=oldPh;$("ad").value=oldAd;
 };
 </script>
+<style>
+html,body{overflow-x:hidden;overscroll-behavior:none}
+*{touch-action:pan-y}
+.hero{padding-top:calc(26px + max(env(safe-area-inset-top,0px), var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
+.lg{top:calc(18px + max(env(safe-area-inset-top,0px), var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
+</style>
+<script>
+document.querySelector('meta[name="viewport"]').content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+document.addEventListener("gesturestart",function(e){e.preventDefault()});
+try{
+  var F=window.Telegram.WebApp;
+  if(F.disableVerticalSwipes)F.disableVerticalSwipes();
+  if((F.platform==="android"||F.platform==="ios")&&F.isVersionAtLeast("8.0"))F.requestFullscreen();
+}catch(e){}
+</script>
 </body>
 </html>
